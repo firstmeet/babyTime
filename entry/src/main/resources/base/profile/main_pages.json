@@ -6,6 +6,8 @@
     "pages/DiaperPage",
     "pages/SleepPage",
     "pages/MedicinePage",
-    "pages/GrowthPage"
+    "pages/GrowthPage",
+    "pages/BabyManagementPage",
+    "pages/BabyEditPage"
   ]
 }

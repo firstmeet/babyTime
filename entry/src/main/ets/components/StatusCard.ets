@@ -10,22 +10,26 @@ export struct StatusCard {
     Column() {
       Text(this.title)
         .fontSize(14)
+        .fontWeight(FontWeight.Medium)
         .fontColor($r('app.color.text_primary'))
         .opacity(0.6)
+        .margin({ bottom: 8 })
       
       Text(this.timeAgo)
-        .fontSize(20)
+        .fontSize(24)
         .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.text_primary'))
-        .margin({ top: Constants.PADDING_S })
+        .fontColor(this.isAlert ? $r('app.color.status_alert') : $r('app.color.text_primary'))
     }
-    .width('45%')
-    .height(100)
-    .backgroundColor(this.isAlert ? $r('app.color.status_caution') : $r('app.color.card_layer'))
-    .borderRadius(Constants.BORDER_RADIUS_M)
+    .width('48%')
+    .padding({ top: 20, bottom: 20, left: 16, right: 16 })
+    .backgroundColor($r('app.color.card_layer'))
+    .borderRadius(24)
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
-    .animation({ duration: Constants.ANIMATION_DURATION_NORMAL })
-    .shadow({ radius: 4, color: '#10000000', offsetY: 2 })
+    .shadow({ radius: 6, color: '#10000000', offsetY: 3 })
+    .animation({ 
+      duration: 350,
+      curve: Curve.Friction
+    })
   }
 }
