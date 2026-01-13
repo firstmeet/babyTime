@@ -1,0 +1,86 @@
+---
+name: ui
+description: This is a new rule
+---
+
+# Overview
+
+“萌宝食光 (BabyTime)” UI 视觉定稿与设计资产规范
+
+1. 视觉语言定位 (Visual Identity)
+
+核心理念： “呼吸感、安全感、极简交互”。
+
+设计原则： * 大圆角 (Radius: 24vp+)。
+
+零锐角（消除视觉攻击性）。
+
+黄金触控区（核心操作位于屏幕底部 1/3 区域）。
+
+2. 色彩空间 (Color System)
+
+品牌主色： * Mint Green (#A8E6CF)：用于健康、成长相关组件。
+
+Warm Peach (#FFD3B6)：用于哺乳、睡眠及温馨交互。
+
+状态色：
+
+Safe Blue (#DCEDC1)：正常状态、库存充足。
+
+Caution Orange (#FFD3B6)：超时预警（如：4小时未喂奶）。
+
+Alert Red (#FF8B94)：发烧、过敏、用药报错。
+
+中性色：
+
+背景层：#F9FAFB。
+
+卡片层：#FFFFFF (100% Opacity)。
+
+文字主色：#2C3E50 (高对比度暗灰)。
+
+3. 原子化组件规范 (Atomic Components)
+
+3.1 记录按钮 (Record Buttons)
+
+形态： 80vp x 80vp 圆形容器。
+
+阴影： 内阴影 (Inner Shadow) 营造凹陷按压感，外阴影 (Drop Shadow) 营造悬浮层级。
+
+动效： scale: 0.9 (按下瞬间) -> scale: 1.1 (松开弹起)。
+
+3.2 仪表盘卡片 (Dashboard Cards)
+
+布局： 2栏自适应响应式布局。
+
+内容： 顶部 16vp 间距，标题用 14fp Medium 字体，数值用 24fp Bold 字体。
+
+4. 关键页面视觉排版
+
+4.1 首页 (Dashboard)
+
+沉浸式顶部： 背景使用淡桃色渐变到白色的微梯度，顶端集成宝宝头像及“成长天数”标签。
+
+卡片呼吸效应： 处于“进行中”的任务卡片，边框有 2vp 的渐变色流光效果。
+
+4.2 哺乳记录页
+
+中心化计时器： 字体使用特殊字重（Monospaced 数字，防止计时跳动时宽度闪烁）。
+
+流体控件： 滑动选择奶量时，数字随液面高度同步波动上升。
+
+5. 动效曲线 (Animation Curves)
+
+全局进入动画： Curve.Friction (摩擦力曲线)，时长 350ms。
+
+数字跳动： Curve.Spring (弹簧曲线)，用于计时器数字每秒的微动。
+
+转场动画： 共享元素转场 (Shared Element Transition)，点击首页卡片后，卡片无缝扩展为详情页。
+
+6. 多设备适配策略 (Adaptive Design)
+
+手机： 纵向堆叠布局。
+
+折叠屏/平板： * 开启 SideBarContainer 侧边栏模式。
+
+采用 分栏架构：左侧 40% 宽度显示 Timeline，右侧 60% 宽度显示记录详情或报表。

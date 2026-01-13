@@ -1,0 +1,105 @@
+---
+name: project
+description: This is a new rule
+---
+
+# Overview
+
+萌宝食光 (BabyTime) 项目开发规则
+
+1. 技术栈与环境规范 (Tech Stack)
+
+核心框架: HarmonyOS 6.0 Next (API 12+)
+
+语言: ArkTS (Strict mode)
+
+UI 模块: ArkUI (声明式语法)
+
+存储:
+
+本地: @ohos.data.relationalStore (RDB)
+
+云端: Cloud DB (端云一体化)
+
+组件规范: 优先使用系统原生组件，保持高圆角 (24vp+) 设计风格。
+
+2. 数据库开发准则 (Database Rules)
+
+RDB 操作:
+
+所有数据库操作必须封装在独立的 Repository 或 Service 类中。
+
+必须包含 is_sync 状态位维护逻辑。
+
+示例表结构定义：
+
+// Activity_Log 表定义
+{
+  log_id: 'string', // UUID
+  type: 'number',   // 1:母乳, 2:瓶喂, 3:尿布, 4:睡眠, 5:医疗
+  start_time: 'number', // UTC Timestamp
+  end_time: 'number',
+  side_index: 'number', // 0:L, 1:R
+  is_sync: 'number' // 0:未上传, 1:已上传
+}
+
+
+3. 鸿蒙特性集成准则 (HarmonyOS Kits)
+
+实况窗 (Live View):
+
+必须使用 LiveViewManager 模块。
+
+必须包含 Start 和 Stop 完整的生命周期管理。
+
+计时逻辑必须绑定 RDB 中的 startTime，确保系统重启后计时连续。
+
+提醒助手 (Reminder Kit):
+
+喂药提醒必须使用 reminderAgentManager.publishReminder 实现系统级强提醒。
+
+原子化布局:
+
+必须使用响应式断点 (Breakpoints) 适配手机、折叠屏和平板。
+
+4. 代码风格与质量 (Code Style)
+
+异步处理: 优先使用 async/await 代替 Promise.then()。
+
+状态管理:
+
+全局计时器状态必须存储在 AppStorage 中。
+
+局部 UI 状态使用 @State, @Prop, @Link。
+
+异常处理:
+
+所有的云端 API 调用必须包裹在 try-catch 中。
+
+必须实现 validateInput 逻辑：奶量 > 500ml 或时间段重叠时需弹出警告。
+
+5. 核心算法逻辑 (Core Logic)
+
+计时算法:
+
+公式：ElapsedTime = currentTime - startTime。
+
+必须监听 COMMON_EVENT_TIME_CHANGED 修正时间偏差。
+
+过敏推导:
+
+遍历过敏前 72 小时的 ActionLog (type=Solid)，聚合 ingredient 数组进行频率分析。
+
+6. 命名规范 (Naming)
+
+文件: 采用 PascalCase 命名组件文件，kebab-case 命名资源文件。
+
+变量: 采用 camelCase。
+
+常量: 采用 UPPER_SNAKE_CASE。
+
+7. Cursor 交互提示
+
+在生成代码时，如果涉及记录保存，请自动检查 syncStatus 的处理。
+
+如果涉及 UI 布局，请自动包含 HarmonyOS 深色模式的颜色适配。
